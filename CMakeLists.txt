@@ -20,6 +20,11 @@ if(PROJECT_IS_TOP_LEVEL)
     include(cmake/SpzFormat.cmake)
 endif()
 
+find_package(Boost 1.81 CONFIG REQUIRED COMPONENTS json)
+find_package(spdlog 1.10 CONFIG REQUIRED)
+find_package(tomlplusplus 3.3 CONFIG REQUIRED)
+find_package(CLI11 2.1 CONFIG REQUIRED)
+
 add_subdirectory(src)
 
 if(BUILD_TESTING)

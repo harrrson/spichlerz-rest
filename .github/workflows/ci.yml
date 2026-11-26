@@ -38,7 +38,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Install apt packages
-        run: apt-get update && apt-get install -y --no-install-recommends cmake ninja-build git ca-certificates libgtest-dev ${{matrix.compiler}}
+        run: apt-get update && apt-get install -y --no-install-recommends cmake ninja-build git ca-certificates libgtest-dev ${{matrix.compiler}} libboost1.81-dev libboost-json1.81-dev libspdlog-dev libtomlplusplus-dev libcli11-dev
 
       - name: Run preset
         run: cmake --workflow --preset ${{matrix.preset}}
@@ -55,7 +55,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Install apt packages
-        run: apt-get update && apt-get install -y --no-install-recommends cmake ninja-build git ca-certificates clang-format-16 clang-16
+        run: apt-get update && apt-get install -y --no-install-recommends cmake ninja-build git ca-certificates clang-format-16 clang-16 libboost1.81-dev libboost-json1.81-dev libspdlog-dev libtomlplusplus-dev libcli11-dev
 
       - name: Configure build
         run: cmake --preset ci-clang16 -DBUILD_TESTING=OFF
@@ -75,7 +75,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Install apt packages
-        run: apt-get update && apt-get install -y --no-install-recommends cmake ninja-build git ca-certificates clang-16 libgtest-dev python3-pip
+        run: apt-get update && apt-get install -y --no-install-recommends cmake ninja-build git ca-certificates clang-16 libgtest-dev python3-pip libboost1.81-dev libboost-json1.81-dev libspdlog-dev libtomlplusplus-dev libcli11-dev
       
       - name: Install tidy
         run: pip install --break-system-packages clang-tidy==18.1.8
